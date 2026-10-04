@@ -1,0 +1,9 @@
+# Ignore executables
+*.exe
+asm
+emu
+
+# Ignore generated binary and listing files
+*.o
+*.lst
+*.log
