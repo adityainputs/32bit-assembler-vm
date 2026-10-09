@@ -56,8 +56,75 @@ int main(int argc, char* argv[]) {
 
 
     cout << "\nSUCCESS: Loaded " << address << " instructions into memory." << endl;
-    cout << "--- CPU HALTED (Execution engine not built yet) ---" << endl;
+   
+// ==========================================
+    // 3. THE CPU EXECUTION LOOP
+    // ==========================================
+    cout << "\n--- STARTING CPU EXECUTION ---" << endl;
+    
+    bool isHalted = false;
+    int instructions_executed = 0;
 
+    while (!isHalted) {
+        // 1. FETCH
+        int32_t inst = memory[PC];
+        
+        // 2. DECODE
+        int opcode = inst & 0xFF; // Cookie-cutter the bottom 8 bits
+        
+        // C++ automatically preserves the negative sign when shifting signed integers!
+        int value = inst >> 8;    // Shift the top 24 bits down 
+
+        // 3. EXECUTE
+        PC++; // Implicitly advance the bookmark BEFORE executing
+        instructions_executed++;
+
+        switch (opcode) {
+            case 0: B = A; A = value; break;                           // ldc
+            case 1: A = A + value; break;                              // adc
+            case 2: B = A; A = memory[SP + value]; break;              // ldl
+            case 3: memory[SP + value] = A; A = B; break;              // stl
+            case 4: A = memory[A + value]; break;                      // ldnl
+            case 5: memory[A + value] = B; break;                      // stnl
+            case 6: A = B + A; break;                                  // add
+            case 7: A = B - A; break;                                  // sub
+            case 8: A = B << A; break;                                 // shl
+            case 9: A = B >> A; break;                                 // shr
+            case 10: SP = SP + value; break;                           // adj
+            case 11: SP = A; A = B; break;                             // a2sp
+            case 12: B = A; A = SP; break;                             // sp2a
+            case 13: B = A; A = PC; PC = PC + value; break;            // call
+            case 14: PC = A; A = B; break;                             // return
+            case 15: if (A == 0) PC = PC + value; break;               // brz
+            case 16: if (A < 0) PC = PC + value; break;                // brlz
+            case 17: PC = PC + value; break;                           // br
+            case 18: isHalted = true; break;                           // HALT
+            
+            // PROJECT REQUIREMENT: Custom mul and div instructions
+            case 19: A = B * A; break;                                 // mul
+            case 20:                                                   // div
+                if (A == 0) {
+                    cout << "HARDWARE FAULT: Division by zero at PC " << PC - 1 << endl;
+                    isHalted = true;
+                } else {
+                    A = B / A;
+                }
+                break;
+                
+            default:
+                cout << "HARDWARE FAULT: Unknown Opcode " << opcode << " at PC " << PC - 1 << endl;
+                isHalted = true;
+                break;
+        }
+    }
+
+    // Print the final CPU state so we can see the results of the math
+    cout << "\n--- EXECUTION HALTED ---" << endl;
+    cout << "Total Instructions Run: " << instructions_executed << endl;
+    printf("Register A:  %d (Hex: %08X)\n", A, A);
+    printf("Register B:  %d (Hex: %08X)\n", B, B);
+    printf("Register PC: %d (Hex: %08X)\n", PC, PC);
+    printf("Register SP: %d (Hex: %08X)\n", SP, SP);
     return 0;
 }
 

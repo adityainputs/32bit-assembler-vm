@@ -7,3 +7,5 @@ emu
 *.o
 *.lst
 *.log
+# Ignore professor's test files
+test*.asm
