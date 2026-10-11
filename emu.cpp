@@ -1,3 +1,7 @@
+// Name: Aditya Kumar
+//Roll Number: 2501CS19
+//email: aditya_2501cs19@iitp.ac.in
+// Declaration of Authorship: I, Aditya Kumar, declare that this code is my own original work.
 #include <iostream>
 #include <fstream>
 #include <vector>
@@ -48,7 +52,7 @@ int main(int argc, char* argv[]) {
         memory[address] = instruction; // Store it in virtual RAM
         
         // Print what we just loaded to prove it worked
-        printf("RAM[%04X]: %08X\n", address, memory[address]);
+           printf("RAM[%04X]: %08X\n", address, memory[address]);
         
         address++; // Move to the next memory slot
     }
@@ -70,9 +74,9 @@ int main(int argc, char* argv[]) {
         int32_t inst = memory[PC];
         
         // 2. DECODE
-        int opcode = inst & 0xFF; // Cookie-cutter the bottom 8 bits
+        int opcode = inst & 0xFF; //the bottom 8 bits
         
-        // C++ automatically preserves the negative sign when shifting signed integers!
+        //  automatically preserves the negative sign when shifting signed integers!
         int value = inst >> 8;    // Shift the top 24 bits down 
 
         // 3. EXECUTE
@@ -100,7 +104,7 @@ int main(int argc, char* argv[]) {
             case 17: PC = PC + value; break;                           // br
             case 18: isHalted = true; break;                           // HALT
             
-            // PROJECT REQUIREMENT: Custom mul and div instructions
+            //  mul and div instructions
             case 19: A = B * A; break;                                 // mul
             case 20:                                                   // div
                 if (A == 0) {
@@ -118,13 +122,29 @@ int main(int argc, char* argv[]) {
         }
     }
 
-    // Print the final CPU state so we can see the results of the math
+    // Print the final CPU state to see the results of the math
     cout << "\n--- EXECUTION HALTED ---" << endl;
     cout << "Total Instructions Run: " << instructions_executed << endl;
     printf("Register A:  %d (Hex: %08X)\n", A, A);
     printf("Register B:  %d (Hex: %08X)\n", B, B);
     printf("Register PC: %d (Hex: %08X)\n", PC, PC);
     printf("Register SP: %d (Hex: %08X)\n", SP, SP);
+    
+    /*
+    cout << "\n--- FINAL MEMORY STATE (Sorted Array) ---" << endl;
+    // Our array is located at addresses 75 through 79 (0x004B to 0x004F)
+    for (int i = 75; i <= 79; i++) {
+        printf("RAM[%04X]: %10d (Hex: %08X)\n", i, memory[i], memory[i]);
+    }
+        */
+       cout << "\n--- FINAL MEMORY DUMP ---" << endl;
+    // 'address' is the total number of memory slots the program takes up.
+    // This safely prints the exact memory footprint of any program after it finishes running.
+    for (int i = 0; i < address; i++) {
+        printf("RAM[%04X]: %08X\n", i, memory[i]);
+    }
+    
+    
     return 0;
 }
 

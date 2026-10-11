@@ -1,3 +1,7 @@
+// Name: Aditya Kumar
+//Roll Number: 2501CS19
+//email: aditya_2501cs19@iitp.ac.in
+// Declaration of Authorship: I, Aditya Kumar, declare that this code is my own original work.
 #include <iostream>
 #include <fstream>
 #include <string>
@@ -34,7 +38,7 @@ int main(int argc, char* argv[]) {
     }
 
 
-    // ---  Prepare the Output Files ---
+    // ---  the Output Files ---
     // Chop the ".asm" off the end to get the base name (e.g., "test4")
     string baseName = inputFilename.substr(0, inputFilename.find_last_of('.'));
     
@@ -74,12 +78,36 @@ int main(int argc, char* argv[]) {
         if (token.back() == ':') {
             string labelName = token.substr(0, token.size() - 1);
             
+            // If the label is on a line by itself
+            if (!(ss >> token)) {
+                if (symbolTable.count(labelName)) cout << "ERROR: Duplicate label '" << labelName << "'" << endl;
+                else symbolTable[labelName] = pc;
+                continue; 
+            }
+
+            // --- SET LOGIC ---
+            if (token == "SET") {
+                string valStr;
+                if (ss >> valStr) {
+                    if (symbolTable.count(labelName)) {
+                        cout << "ERROR: Duplicate label '" << labelName << "'" << endl;
+                    } else {
+                        // Assign the exact number to the label, not the PC
+                        symbolTable[labelName] = strtol(valStr.c_str(), NULL, 0);
+                    }
+                }
+                continue; // CRITICAL: Skip pc++ because SET takes up no memory!
+            }
+            // -----------------------
+            
+            // Standard instruction after a label
             if (symbolTable.count(labelName)) {
-                cout << "ERROR: Duplicate label definition '" << labelName << "'" << endl;
+                cout << "ERROR: Duplicate label '" << labelName << "'" << endl;
             } else {
                 symbolTable[labelName] = pc;
             }
-            if (!(ss >> token)) continue; 
+        } else if (token == "SET") {
+            continue; // Ignore SET if someone types it without a label
         }
         pc++; 
     }
@@ -117,7 +145,9 @@ int main(int argc, char* argv[]) {
         if (token.back() == ':') {
             if (!(ss >> token)) continue; 
         }
-
+        if (token == "SET") {
+            continue; 
+        }
         if (opcodes.find(token) == opcodes.end()) {
             cout << "ERROR: Unknown mnemonic '" << token << "' at address " << pc << endl;
             continue;
@@ -147,7 +177,13 @@ int main(int argc, char* argv[]) {
         }
 
         // Pack the 32-bit integer
-        int32_t instruction = ((operand_value & 0xFFFFFF) << 8) | (opcode & 0xFF);
+        // Pack the 32-bit integer
+        int32_t instruction;
+        if (token == "data") {
+            instruction = operand_value; // Raw data doesn't get bit-shifted!
+        } else {
+            instruction = ((operand_value & 0xFFFFFF) << 8) | (opcode & 0xFF);
+        }
         
         // --- NEW Write to files ---
         
