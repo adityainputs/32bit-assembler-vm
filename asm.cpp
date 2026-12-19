@@ -1,7 +1,4 @@
-// Name: Aditya Kumar
-//Roll Number: 2501CS19
-//email: aditya_2501cs19@iitp.ac.in
-// Declaration of Authorship: I, Aditya Kumar, declare that this code is my own original work.
+
 #include <iostream>
 #include <fstream>
 #include <string>
@@ -69,7 +66,7 @@ int main(int argc, char* argv[]) {
         if (colon_pos != string::npos) {
             line.insert(colon_pos + 1, " ");
         }
-
+        
         stringstream ss(line);
         string token;
         
@@ -153,6 +150,7 @@ int main(int argc, char* argv[]) {
             continue;
         }
         
+
         int opcode = opcodes[token];
         int operand_value = 0;
         string operand_str = "";

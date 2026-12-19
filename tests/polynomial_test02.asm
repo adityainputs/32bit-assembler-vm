@@ -1,8 +1,5 @@
-; Name: Aditya Kumar
-; Roll Number: 2501CS19
-; email: aditya_2501cs19@iitp.ac.in
-; Declaration of Authorship: I, Aditya Kumar, declare that this code is my own original work.
-;
+
+
 ; TEST DESCRIPTION: Evaluates the polynomial y = Ax^2 + Bx + C.
 
 ; ALGORITHM: Heavy use of the custom 'mul' instruction.

@@ -1,8 +1,5 @@
-; Name: Aditya Kumar
-; Roll Number: 2501CS19
-; email: aditya_2501cs19@iitp.ac.in
-; Declaration of Authorship: I, Aditya Kumar, declare that this code is my own original work.
-;
+
+
 ; TEST DESCRIPTION: Calculates the mean of a 4-element array.
 
 ; ALGORITHM: Sums elements using a loop, then tests the 'div' instruction.
